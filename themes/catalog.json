@@ -1,0 +1,304 @@
+{
+  "families": [
+    {
+      "id": "obsidian",
+      "base": "dark",
+      "group": "warm",
+      "seconds": 30,
+      "thumbnail": "../media/thumbs/obsidian.webp",
+      "accents": [
+        {
+          "id": "a1",
+          "color": "#F0D9BC",
+          "fromWallpaper": false,
+          "themeId": "obsidian-a1",
+          "primary": "#F0D9BC"
+        },
+        {
+          "id": "a2",
+          "color": "#E8A5A0",
+          "fromWallpaper": false,
+          "themeId": "obsidian-a2",
+          "primary": "#E8A5A0"
+        },
+        {
+          "id": "a3",
+          "color": "#7FC8B8",
+          "fromWallpaper": false,
+          "themeId": "obsidian-a3",
+          "primary": "#7FC8B8"
+        }
+      ]
+    },
+    {
+      "id": "aurora",
+      "base": "dark",
+      "group": "cool",
+      "seconds": 30,
+      "thumbnail": "../media/thumbs/aurora.webp",
+      "accents": [
+        {
+          "id": "a1",
+          "color": "#21B5B3",
+          "fromWallpaper": true,
+          "themeId": "aurora-a1",
+          "primary": "#21B5B3"
+        },
+        {
+          "id": "a2",
+          "color": "#A89BFF",
+          "fromWallpaper": false,
+          "themeId": "aurora-a2",
+          "primary": "#A89BFF"
+        },
+        {
+          "id": "a3",
+          "color": "#7CC7FF",
+          "fromWallpaper": false,
+          "themeId": "aurora-a3",
+          "primary": "#7CC7FF"
+        }
+      ]
+    },
+    {
+      "id": "abyss",
+      "base": "dark",
+      "group": "cool",
+      "seconds": 30,
+      "thumbnail": "../media/thumbs/abyss.webp",
+      "accents": [
+        {
+          "id": "a1",
+          "color": "#4FD6CF",
+          "fromWallpaper": false,
+          "themeId": "abyss-a1",
+          "primary": "#4FD6CF"
+        },
+        {
+          "id": "a2",
+          "color": "#B3A1FF",
+          "fromWallpaper": false,
+          "themeId": "abyss-a2",
+          "primary": "#B3A1FF"
+        },
+        {
+          "id": "a3",
+          "color": "#F59AB8",
+          "fromWallpaper": false,
+          "themeId": "abyss-a3",
+          "primary": "#F59AB8"
+        }
+      ]
+    },
+    {
+      "id": "galaxy",
+      "base": "dark",
+      "group": "vivid",
+      "seconds": 30,
+      "thumbnail": "../media/thumbs/galaxy.webp",
+      "accents": [
+        {
+          "id": "a1",
+          "color": "#C59BFF",
+          "fromWallpaper": false,
+          "themeId": "galaxy-a1",
+          "primary": "#C59BFF"
+        },
+        {
+          "id": "a2",
+          "color": "#F49AC1",
+          "fromWallpaper": false,
+          "themeId": "galaxy-a2",
+          "primary": "#F49AC1"
+        },
+        {
+          "id": "a3",
+          "color": "#8CB8FF",
+          "fromWallpaper": false,
+          "themeId": "galaxy-a3",
+          "primary": "#8CB8FF"
+        }
+      ]
+    },
+    {
+      "id": "neon",
+      "base": "dark",
+      "group": "vivid",
+      "seconds": 30,
+      "thumbnail": "../media/thumbs/neon.webp",
+      "accents": [
+        {
+          "id": "a1",
+          "color": "#FF7BC0",
+          "fromWallpaper": false,
+          "themeId": "neon-a1",
+          "primary": "#FF7BC0"
+        },
+        {
+          "id": "a2",
+          "color": "#4FE0EE",
+          "fromWallpaper": false,
+          "themeId": "neon-a2",
+          "primary": "#4FE0EE"
+        },
+        {
+          "id": "a3",
+          "color": "#A58CFF",
+          "fromWallpaper": false,
+          "themeId": "neon-a3",
+          "primary": "#A58CFF"
+        }
+      ]
+    },
+    {
+      "id": "embers",
+      "base": "dark",
+      "group": "warm",
+      "seconds": 30,
+      "thumbnail": "../media/thumbs/embers.webp",
+      "accents": [
+        {
+          "id": "a1",
+          "color": "#F27D8C",
+          "fromWallpaper": false,
+          "themeId": "embers-a1",
+          "primary": "#F27D8C"
+        },
+        {
+          "id": "a2",
+          "color": "#E6D2CC",
+          "fromWallpaper": false,
+          "themeId": "embers-a2",
+          "primary": "#E6D2CC"
+        },
+        {
+          "id": "a3",
+          "color": "#C9A3DB",
+          "fromWallpaper": false,
+          "themeId": "embers-a3",
+          "primary": "#C9A3DB"
+        }
+      ]
+    },
+    {
+      "id": "bamboo",
+      "base": "dark",
+      "group": "cool",
+      "seconds": 30,
+      "thumbnail": "../media/thumbs/bamboo.webp",
+      "accents": [
+        {
+          "id": "a1",
+          "color": "#BDEB73",
+          "fromWallpaper": false,
+          "themeId": "bamboo-a1",
+          "primary": "#BDEB73"
+        },
+        {
+          "id": "a2",
+          "color": "#6FCF9C",
+          "fromWallpaper": false,
+          "themeId": "bamboo-a2",
+          "primary": "#6FCF9C"
+        },
+        {
+          "id": "a3",
+          "color": "#BFD9E6",
+          "fromWallpaper": false,
+          "themeId": "bamboo-a3",
+          "primary": "#BFD9E6"
+        }
+      ]
+    },
+    {
+      "id": "snow",
+      "base": "dark",
+      "group": "cool",
+      "seconds": 30,
+      "thumbnail": "../media/thumbs/snow.webp",
+      "accents": [
+        {
+          "id": "a1",
+          "color": "#8EC5FF",
+          "fromWallpaper": false,
+          "themeId": "snow-a1",
+          "primary": "#8EC5FF"
+        },
+        {
+          "id": "a2",
+          "color": "#D3DDEA",
+          "fromWallpaper": false,
+          "themeId": "snow-a2",
+          "primary": "#D3DDEA"
+        },
+        {
+          "id": "a3",
+          "color": "#B7A9F0",
+          "fromWallpaper": false,
+          "themeId": "snow-a3",
+          "primary": "#B7A9F0"
+        }
+      ]
+    },
+    {
+      "id": "mist",
+      "base": "light",
+      "group": "light",
+      "seconds": 30,
+      "thumbnail": "../media/thumbs/mist.webp",
+      "accents": [
+        {
+          "id": "a1",
+          "color": "#6E92CF",
+          "fromWallpaper": false,
+          "themeId": "mist-a1",
+          "primary": "#6E92CF"
+        },
+        {
+          "id": "a2",
+          "color": "#2F7A5F",
+          "fromWallpaper": false,
+          "themeId": "mist-a2",
+          "primary": "#2F7A5F"
+        },
+        {
+          "id": "a3",
+          "color": "#8C3A14",
+          "fromWallpaper": false,
+          "themeId": "mist-a3",
+          "primary": "#8C3A14"
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "base": "light",
+      "group": "light",
+      "seconds": 30,
+      "thumbnail": "../media/thumbs/paper.webp",
+      "accents": [
+        {
+          "id": "a1",
+          "color": "#A3251C",
+          "fromWallpaper": false,
+          "themeId": "paper-a1",
+          "primary": "#A3251C"
+        },
+        {
+          "id": "a2",
+          "color": "#2F5A8A",
+          "fromWallpaper": false,
+          "themeId": "paper-a2",
+          "primary": "#2F5A8A"
+        },
+        {
+          "id": "a3",
+          "color": "#4F7A3A",
+          "fromWallpaper": false,
+          "themeId": "paper-a3",
+          "primary": "#4F7A3A"
+        }
+      ]
+    }
+  ]
+}

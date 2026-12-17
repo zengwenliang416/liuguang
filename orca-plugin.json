@@ -1,0 +1,296 @@
+{
+  "manifestVersion": 2,
+  "id": "liuguang",
+  "name": "流光",
+  "version": "0.4.0",
+  "description": "十套带动态壁纸的主题（八深两浅，每套三种强调色）、侧栏设置面板、状态栏任务状态和三只像素桌宠。",
+  "author": {
+    "name": "Zengwenliang0416"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/zengwenliang416/liuguang",
+  "engines": {
+    "orca": ">=1.4.300"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "icon": "images/icon.png",
+  "cover": {
+    "path": "images/cover.jpg",
+    "alt": "流光十套主题的壁纸并排成竖条：极光夜航、深海、萤火竹林、雪夜、曜石流光、余烬、星河、雨夜霓虹、晨雾、宣纸"
+  },
+  "screenshots": [
+    {
+      "path": "images/screenshot-1-galaxy-look.jpg",
+      "alt": "星河主题下的聊天窗口，右侧流光面板的外观页列出主题和强调色",
+      "caption": "星河 · 外观页"
+    },
+    {
+      "path": "images/screenshot-2-paper-wall.jpg",
+      "alt": "宣纸主题下的聊天窗口，右侧流光面板的壁纸页预览宣纸壁纸",
+      "caption": "宣纸 · 壁纸页"
+    },
+    {
+      "path": "images/screenshot-3-neon-pet.jpg",
+      "alt": "雨夜霓虹主题下的聊天窗口，右侧桌宠页显示虎鲸等你批准，状态栏同步显示",
+      "caption": "雨夜霓虹 · 桌宠和状态栏"
+    },
+    {
+      "path": "images/screenshot-4-aurora-about.jpg",
+      "alt": "极光夜航主题下的聊天窗口，右侧说明页列出需要的权限",
+      "caption": "极光夜航 · 说明页"
+    },
+    {
+      "path": "images/screenshot-5-embers-wall.jpg",
+      "alt": "余烬主题下的聊天窗口，右侧壁纸页预览余烬壁纸",
+      "caption": "余烬 · 壁纸页"
+    },
+    {
+      "path": "images/screenshot-6-mist-look.jpg",
+      "alt": "晨雾主题下的聊天窗口，右侧流光面板的外观页",
+      "caption": "晨雾 · 外观页"
+    }
+  ],
+  "capabilities": [
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "storage:own"
+    }
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "id": "obsidian-a1",
+        "title": "流光 · 曜石流光 · 香槟",
+        "path": "themes/obsidian-a1.json"
+      },
+      {
+        "id": "obsidian-a2",
+        "title": "流光 · 曜石流光 · 玫瑰金",
+        "path": "themes/obsidian-a2.json"
+      },
+      {
+        "id": "obsidian-a3",
+        "title": "流光 · 曜石流光 · 青瓷",
+        "path": "themes/obsidian-a3.json"
+      },
+      {
+        "id": "aurora-a1",
+        "title": "流光 · 极光夜航 · 极光青",
+        "path": "themes/aurora-a1.json"
+      },
+      {
+        "id": "aurora-a2",
+        "title": "流光 · 极光夜航 · 星紫",
+        "path": "themes/aurora-a2.json"
+      },
+      {
+        "id": "aurora-a3",
+        "title": "流光 · 极光夜航 · 冰蓝",
+        "path": "themes/aurora-a3.json"
+      },
+      {
+        "id": "abyss-a1",
+        "title": "流光 · 深海 · 碧波",
+        "path": "themes/abyss-a1.json"
+      },
+      {
+        "id": "abyss-a2",
+        "title": "流光 · 深海 · 水母紫",
+        "path": "themes/abyss-a2.json"
+      },
+      {
+        "id": "abyss-a3",
+        "title": "流光 · 深海 · 珊瑚粉",
+        "path": "themes/abyss-a3.json"
+      },
+      {
+        "id": "galaxy-a1",
+        "title": "流光 · 星河 · 星云紫",
+        "path": "themes/galaxy-a1.json"
+      },
+      {
+        "id": "galaxy-a2",
+        "title": "流光 · 星河 · 银河粉",
+        "path": "themes/galaxy-a2.json"
+      },
+      {
+        "id": "galaxy-a3",
+        "title": "流光 · 星河 · 星光蓝",
+        "path": "themes/galaxy-a3.json"
+      },
+      {
+        "id": "neon-a1",
+        "title": "流光 · 雨夜霓虹 · 霓虹粉",
+        "path": "themes/neon-a1.json"
+      },
+      {
+        "id": "neon-a2",
+        "title": "流光 · 雨夜霓虹 · 电光青",
+        "path": "themes/neon-a2.json"
+      },
+      {
+        "id": "neon-a3",
+        "title": "流光 · 雨夜霓虹 · 夜紫",
+        "path": "themes/neon-a3.json"
+      },
+      {
+        "id": "embers-a1",
+        "title": "流光 · 余烬 · 绯红",
+        "path": "themes/embers-a1.json"
+      },
+      {
+        "id": "embers-a2",
+        "title": "流光 · 余烬 · 烬白",
+        "path": "themes/embers-a2.json"
+      },
+      {
+        "id": "embers-a3",
+        "title": "流光 · 余烬 · 暮紫",
+        "path": "themes/embers-a3.json"
+      },
+      {
+        "id": "bamboo-a1",
+        "title": "流光 · 萤火竹林 · 萤绿",
+        "path": "themes/bamboo-a1.json"
+      },
+      {
+        "id": "bamboo-a2",
+        "title": "流光 · 萤火竹林 · 竹青",
+        "path": "themes/bamboo-a2.json"
+      },
+      {
+        "id": "bamboo-a3",
+        "title": "流光 · 萤火竹林 · 月白",
+        "path": "themes/bamboo-a3.json"
+      },
+      {
+        "id": "snow-a1",
+        "title": "流光 · 雪夜 · 冰川蓝",
+        "path": "themes/snow-a1.json"
+      },
+      {
+        "id": "snow-a2",
+        "title": "流光 · 雪夜 · 月光银",
+        "path": "themes/snow-a2.json"
+      },
+      {
+        "id": "snow-a3",
+        "title": "流光 · 雪夜 · 雪青",
+        "path": "themes/snow-a3.json"
+      },
+      {
+        "id": "mist-a1",
+        "title": "流光 · 晨雾 · 石板蓝",
+        "path": "themes/mist-a1.json"
+      },
+      {
+        "id": "mist-a2",
+        "title": "流光 · 晨雾 · 松绿",
+        "path": "themes/mist-a2.json"
+      },
+      {
+        "id": "mist-a3",
+        "title": "流光 · 晨雾 · 赭石",
+        "path": "themes/mist-a3.json"
+      },
+      {
+        "id": "paper-a1",
+        "title": "流光 · 宣纸 · 朱砂",
+        "path": "themes/paper-a1.json"
+      },
+      {
+        "id": "paper-a2",
+        "title": "流光 · 宣纸 · 黛蓝",
+        "path": "themes/paper-a2.json"
+      },
+      {
+        "id": "paper-a3",
+        "title": "流光 · 宣纸 · 竹青",
+        "path": "themes/paper-a3.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "obsidian",
+        "title": "流光 · 曜石流光",
+        "path": "terminal/obsidian.json"
+      },
+      {
+        "id": "aurora",
+        "title": "流光 · 极光夜航",
+        "path": "terminal/aurora.json"
+      },
+      {
+        "id": "abyss",
+        "title": "流光 · 深海",
+        "path": "terminal/abyss.json"
+      },
+      {
+        "id": "galaxy",
+        "title": "流光 · 星河",
+        "path": "terminal/galaxy.json"
+      },
+      {
+        "id": "neon",
+        "title": "流光 · 雨夜霓虹",
+        "path": "terminal/neon.json"
+      },
+      {
+        "id": "embers",
+        "title": "流光 · 余烬",
+        "path": "terminal/embers.json"
+      },
+      {
+        "id": "bamboo",
+        "title": "流光 · 萤火竹林",
+        "path": "terminal/bamboo.json"
+      },
+      {
+        "id": "snow",
+        "title": "流光 · 雪夜",
+        "path": "terminal/snow.json"
+      },
+      {
+        "id": "mist",
+        "title": "流光 · 晨雾",
+        "path": "terminal/mist.json"
+      },
+      {
+        "id": "paper",
+        "title": "流光 · 宣纸",
+        "path": "terminal/paper.json"
+      }
+    ],
+    "panels": [
+      {
+        "id": "liuguang",
+        "title": "流光",
+        "icon": {
+          "path": "M3 9c3-3 6-3 9 0s6 3 9 0M3 15c3-3 6-3 9 0s6 3 9 0",
+          "mode": "stroke"
+        },
+        "entry": "panel/index.html",
+        "ui": "html"
+      }
+    ],
+    "events": [
+      {
+        "on": "agent.status.changed"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "task",
+        "text": "流光",
+        "icon": "activity",
+        "tone": "neutral",
+        "tooltip": "流光 · 任务状态",
+        "alignment": "right"
+      }
+    ]
+  }
+}

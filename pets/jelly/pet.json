@@ -1,0 +1,104 @@
+{
+  "id": "liuguang-jelly",
+  "displayName": "萤萤",
+  "description": "流光的像素水母，发着青绿微光，跟着任务状态忙碌、招手、开心。",
+  "spritesheetPath": "spritesheet.webp",
+  "frame": {
+    "width": 64,
+    "height": 64
+  },
+  "fps": 8,
+  "defaultAnimation": "idle",
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 6,
+      "frameDurationsMs": [
+        700,
+        320,
+        320,
+        700,
+        160,
+        900
+      ]
+    },
+    "running": {
+      "row": 1,
+      "frames": 8,
+      "frameDurationsMs": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "waiting": {
+      "row": 2,
+      "frames": 6,
+      "frameDurationsMs": [
+        220,
+        180,
+        180,
+        220,
+        180,
+        420
+      ]
+    },
+    "review": {
+      "row": 3,
+      "frames": 6,
+      "frameDurationsMs": [
+        160,
+        150,
+        150,
+        150,
+        150,
+        320
+      ]
+    },
+    "running-right": {
+      "row": 4,
+      "frames": 8,
+      "frameDurationsMs": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        160
+      ]
+    },
+    "running-left": {
+      "row": 5,
+      "frames": 8,
+      "frameDurationsMs": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        160
+      ]
+    },
+    "jumping": {
+      "row": 6,
+      "frames": 6,
+      "frameDurationsMs": [
+        120,
+        100,
+        160,
+        100,
+        120,
+        220
+      ]
+    }
+  }
+}

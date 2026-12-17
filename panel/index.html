@@ -1,0 +1,172 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title data-t="brand"></title>
+    <link rel="stylesheet" href="./panel.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9c3-3 6-3 9 0s6 3 9 0M3 15c3-3 6-3 9 0s6 3 9 0" />
+      </svg>
+      <h1 data-t="masthead"></h1>
+    </header>
+
+    <nav class="tabs" role="tablist" data-t-aria="panel.tabsLabel">
+      <button role="tab" id="tab-look" aria-controls="page-look" aria-selected="true" data-t="tab.look"></button>
+      <button role="tab" id="tab-wall" aria-controls="page-wall" aria-selected="false" tabindex="-1" data-t="tab.wall"></button>
+      <button role="tab" id="tab-pet" aria-controls="page-pet" aria-selected="false" tabindex="-1" data-t="tab.pet"></button>
+      <button role="tab" id="tab-about" aria-controls="page-about" aria-selected="false" tabindex="-1" data-t="tab.about"></button>
+    </nav>
+
+    <main>
+      <section role="tabpanel" id="page-look" aria-labelledby="tab-look">
+        <ol class="steps" data-t-aria="steps.label">
+          <li>
+            <span class="step-n">1</span>
+            <div>
+              <strong data-t="step.theme.title"></strong>
+              <p data-t="step.theme.body"></p>
+            </div>
+          </li>
+          <li>
+            <span class="step-n">2</span>
+            <div>
+              <strong data-t="step.opacity.title"></strong>
+              <p data-t="step.opacity.body"></p>
+              <p class="hint" data-t="hint.chat"></p>
+            </div>
+          </li>
+          <li>
+            <span class="step-n">3</span>
+            <div>
+              <strong data-t="step.pet.title"></strong>
+              <p data-t="step.pet.body"></p>
+            </div>
+          </li>
+        </ol>
+
+        <h2 data-t="look.heading"></h2>
+        <p class="hint" id="current-theme" data-t="look.detecting"></p>
+        <div id="families"></div>
+      </section>
+
+      <section role="tabpanel" id="page-wall" aria-labelledby="tab-wall" hidden>
+        <figure class="stage" id="stage">
+          <img id="stage-image" src="../media/obsidian.webp" alt="" />
+          <video id="stage-video" muted loop playsinline preload="none" hidden></video>
+          <figcaption>
+            <strong id="stage-name">—</strong>
+            <span id="stage-motion"></span>
+          </figcaption>
+        </figure>
+        <div class="row">
+          <button class="button" id="preview-motion" type="button" data-t="wall.previewMotion"></button>
+          <span class="hint" id="motion-note"></span>
+        </div>
+
+        <h2 data-t="wall.cantSee.heading"></h2>
+        <p data-t="wall.cantSee.body"></p>
+        <p class="hint" data-t="hint.chat"></p>
+
+        <h2 data-t="wall.when.heading"></h2>
+        <ul class="facts">
+          <li data-t="wall.when.1"></li>
+          <li data-t="wall.when.2"></li>
+          <li data-t="wall.when.3"></li>
+        </ul>
+
+        <h2 data-t="wall.all.heading"></h2>
+        <p class="hint" data-t="wall.all.hint"></p>
+        <div id="walls"></div>
+      </section>
+
+      <section role="tabpanel" id="page-pet" aria-labelledby="tab-pet" hidden>
+        <div class="pet-hero">
+          <div class="sprite sprite-lg" id="pet-hero" role="img" data-t-aria="pet.hero.label"></div>
+          <div>
+            <strong id="pet-hero-name"></strong>
+            <p class="state" id="pet-state" data-t="anim.idle"></p>
+            <p class="hint" id="pet-state-detail" data-t="view.idle"></p>
+          </div>
+        </div>
+
+        <h2 data-t="pet.io.heading"></h2>
+        <ol class="steps compact">
+          <li>
+            <span class="step-n">1</span>
+            <div>
+              <button class="button primary" id="export-pet" type="button"></button>
+              <p class="hint" id="export-result" role="status"></p>
+            </div>
+          </li>
+          <li>
+            <span class="step-n">2</span>
+            <p data-t="pet.io.step2"></p>
+          </li>
+          <li>
+            <span class="step-n">3</span>
+            <p data-t="pet.io.step3"></p>
+          </li>
+        </ol>
+
+        <h2 data-t="pet.choose.heading"></h2>
+        <div class="pets" id="pets" role="radiogroup" data-t-aria="pet.choose.heading"></div>
+        <p class="hint" data-t="pet.choose.hint"></p>
+
+        <h2 data-t="pet.reactions.heading"></h2>
+        <ul class="reactions" id="reactions"></ul>
+      </section>
+
+      <section role="tabpanel" id="page-about" aria-labelledby="tab-about" hidden>
+        <h2 data-t="about.todo.heading"></h2>
+        <ol class="steps compact">
+          <li>
+            <span class="step-n">1</span>
+            <p data-t="step.theme.body"></p>
+          </li>
+          <li>
+            <span class="step-n">2</span>
+            <p data-t="step.opacity.body"></p>
+          </li>
+        </ol>
+        <p class="hint" data-t="hint.chat"></p>
+
+        <h2 data-t="about.what.heading"></h2>
+        <ul class="facts">
+          <li data-t="about.what.1"></li>
+          <li data-t="about.what.2"></li>
+          <li data-t="about.what.3"></li>
+          <li data-t="about.what.4"></li>
+        </ul>
+
+        <h2 data-t="about.perms.heading"></h2>
+        <dl class="perms">
+          <dt data-t="about.perm.agent.title"></dt>
+          <dd data-t="about.perm.agent.body"></dd>
+          <dt data-t="about.perm.storage.title"></dt>
+          <dd data-t="about.perm.storage.body"></dd>
+          <dt data-t="about.perm.worker.title"></dt>
+          <dd data-t="about.perm.worker.body"></dd>
+        </dl>
+
+        <h2 data-t="about.cannot.heading"></h2>
+        <ul class="facts muted">
+          <li data-t="about.cannot.1"></li>
+          <li data-t="about.cannot.2"></li>
+          <li data-t="about.cannot.3"></li>
+          <li data-t="about.cannot.4"></li>
+          <li data-t="about.cannot.5"></li>
+          <li data-t="about.cannot.6"></li>
+          <li data-t="about.cannot.7"></li>
+          <li data-t="about.cannot.8"></li>
+        </ul>
+        <p class="hint footnote" id="version"></p>
+      </section>
+    </main>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
