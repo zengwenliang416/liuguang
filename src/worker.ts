@@ -1,6 +1,6 @@
-// Liuguang's worker: owns the agent status summary, drives the status bar item, answers the panel and
-// exports pet bundles. Orca starts it when the plugin is enabled (it has a status bar item) and
-// keeps it running.
+// Liuguang's worker: owns the agent status summary, drives the status bar item, answers the panel,
+// exports pet bundles and makes the appearance changes the host allows (./appearance). Orca starts
+// it when the plugin is enabled (it has a status bar item) and keeps it running.
 import type { OrcaWorkerApi } from 'orca/worker'
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
@@ -18,6 +18,7 @@ import {
 } from './status'
 import { isLang, petKey, pickLang, translator, type Lang, type Translate } from './i18n'
 import type { PetInfo, StatusSnapshot } from './protocol'
+import { registerAppearance } from './appearance'
 
 export const STATUS_ITEM = 'task'
 export const PET_KEY = 'pet'
@@ -177,6 +178,8 @@ export default function activate(orca: OrcaWorkerApi): void {
     })
     await render()
   })
+
+  registerAppearance(orca)
 
   orca.panels.handle('status.get', async () => {
     await ready

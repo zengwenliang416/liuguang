@@ -170,11 +170,14 @@ test('the panel can tell every theme apart by its primary color', async () => {
   }
 })
 
+/** Folders that are never part of a release: tooling, Git, and the glass build (scripts/build-custom.mjs). */
+const UNSHIPPED = new Set(['node_modules', '.git', '.orca', join(ROOT, 'out')])
+
 async function walk(dir: string): Promise<{ files: number; bytes: number }> {
   let files = 0
   let bytes = 0
   for (const entry of await readdir(dir, { withFileTypes: true })) {
-    if (entry.name === 'node_modules' || entry.name === '.git') {
+    if (UNSHIPPED.has(entry.name) || UNSHIPPED.has(join(dir, entry.name))) {
       continue
     }
     const full = join(dir, entry.name)

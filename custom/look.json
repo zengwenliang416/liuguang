@@ -1,0 +1,54 @@
+{
+  "composer": {
+    "caret": {
+      "style": "smooth",
+      "width": 2
+    },
+    "focusEdge": {
+      "glow": 0.35,
+      "whileRunning": "pulse"
+    }
+  },
+  "glass": {
+    "obsidian": {
+      "blur": 12,
+      "tint": 0.9
+    },
+    "aurora": {
+      "blur": 12,
+      "tint": 0.85
+    },
+    "abyss": {
+      "blur": 12,
+      "tint": 0.85
+    },
+    "galaxy": {
+      "blur": 12,
+      "tint": 0.85
+    },
+    "neon": {
+      "blur": 12,
+      "tint": 0.8
+    },
+    "embers": {
+      "blur": 12,
+      "tint": 0.8
+    },
+    "bamboo": {
+      "blur": 12,
+      "tint": 0.85
+    },
+    "snow": {
+      "blur": 12,
+      "tint": 0.85
+    },
+    "mist": {
+      "blur": 12,
+      "tint": 0.8
+    },
+    "paper": {
+      "blur": 12,
+      "tint": 0.85
+    }
+  }
+}

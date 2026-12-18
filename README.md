@@ -39,7 +39,8 @@ Orca asks you to approve the access below once. Then:
 |---|---|
 | Background process (`trusted-worker`, `main: src/worker.ts`) | Keeps the status bar item up to date and times the running task. When you export a pet, it copies the pet bundle to `~/Downloads/Liuguang Pets/<name>` (or `~/Downloads/流光桌宠/<name>` in Chinese). It never goes online and never reads your workspace files. |
 | `agent:read` | Receives `agent.status.changed` events, and reads the agents already running once at start with `agents.list`, to know whether a task is working, waiting for you or done. |
-| `storage:own` | Remembers the pet you pick and the interface language the panel passes to the background process. |
+| `storage:own` | Remembers the pet you pick, the interface language the panel passes to the background process, and the accent and opacity you set in the panel. |
+| `appearance:write` | Only when you click in the panel, and only on an Orca build that offers the matching host methods (see [Orca builds with appearance methods](#orca-builds-with-appearance-methods)): selects one of these themes, publishes your own accent color over the current wallpaper, and sets Background Opacity. Official Orca does not offer these methods yet; there the panel shows where to change each in Settings, and the permission is never used. |
 
 Orca's manifest has no field for the reason behind each capability, so the reasons are written here and on the panel's About tab.
 
@@ -68,6 +69,20 @@ Orca's plugin manifest cannot be localized: the plugin name, its description and
 
 A theme's full title is the family and the accent, such as "流光 · 星河 · 星云紫". The terminal palettes are named by family alone, such as "流光 · 星河".
 
+## Orca builds with appearance methods
+
+Official Orca does not offer the host methods below yet. On an Orca build that does (host API 1.12, Orca 1.4.312 or later), the panel adds a control for each one it finds:
+
+| Host method | Control in the panel |
+|---|---|
+| `appearance.selectTheme` | Click an accent in the theme list to switch to that theme. |
+| `appearance.applyKeepingBackground` | Apply any accent color while keeping the current wallpaper. |
+| `appearance.setBackgroundOpacity` | Set Background Opacity with a slider. |
+
+The background process asks for each method with `orca.host.has`, so a control appears only when its method exists.
+
+Some Orca builds also accept two theme fields official Orca refuses: `glass` (the chat, your bubbles, the input box and both sidebars turn translucent and blur the wallpaper) and `composer` (a smooth caret and a focus edge in the accent). The committed themes leave them out, so this plugin validates and lists on official Orca. `node scripts/build-custom.mjs` writes a copy with both fields to `out/orca-custom` (not committed), taking each family's glass and the composer shape from `custom/look.json`; install that folder on a build that accepts `glass` and `composer`. Each family's glass tint is the lowest at which body text keeps 7:1 and muted text 4.5:1 over the brightest blurred pixel of its brightest wallpaper frame (darkest for the light themes).
+
 ## How much wallpaper you see
 
 Orca lets the wallpaper through only when Background Opacity is below 1. Terminals show 1 minus that value; in a chat, the chat backdrop stays at least 80% opaque, so the wallpaper shows at most 20%, and message bubbles, code blocks and the input box stay opaque. The video plays only while the window is in front, and only the still image shows when your system has Reduce motion on.
@@ -85,9 +100,10 @@ orca plugin types .     # writes .orca/types for the type check
 npx tsc -p .            # type check
 orca plugin test .      # status logic, worker, strings tables, theme and media limits, pet bundles
 orca plugin validate .
+node scripts/build-custom.mjs && orca plugin validate out/orca-custom   # the build with glass and composer
 ```
 
-The plugin is 113 files and 44.5 MiB, under Orca's limits of 2,000 files and 50 MiB.
+The plugin is 120 files and 44.6 MiB, under Orca's limits of 2,000 files and 50 MiB.
 
 ## License
 

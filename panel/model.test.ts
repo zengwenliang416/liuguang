@@ -1,5 +1,17 @@
 import { assert, test } from 'orca/testing'
-import { detectTheme, groupFamilies, normalizeColor, spriteFrames, type Family, type PetManifest } from './model'
+import {
+  detectActive,
+  detectTheme,
+  groupFamilies,
+  liveTextKey,
+  normalizeColor,
+  OFFICIAL,
+  spriteFrames,
+  themesNote,
+  type Family,
+  type LiveText,
+  type PetManifest
+} from './model'
 
 const families: Family[] = [
   {
@@ -67,4 +79,44 @@ test('steps through a pet row, or holds the first frame when motion is reduced',
   ])
   assert.deepEqual(spriteFrames(pet, 'waiting', true), [{ x: -0, y: -128, ms: 100 }])
   assert.deepEqual(spriteFrames(pet, 'unknown', false)[0], { x: -0, y: -0, ms: 700 })
+})
+
+test('a published custom accent names its family only while Orca shows that color in that base', () => {
+  const custom = { familyId: 'obsidian', color: '#33CCAA', base: 'dark' as const }
+  assert.deepEqual(detectActive(families, 'rgb(51, 204, 170)', 'dark', custom), {
+    family: families[0],
+    accent: null,
+    color: '#33CCAA'
+  })
+  assert.equal(detectActive(families, '#33CCAA', 'light', custom), null)
+  assert.equal(detectActive(families, '#33CCAB', 'dark', custom), null)
+  assert.equal(detectActive(families, '#33CCAA', 'dark', null), null)
+  assert.equal(detectActive(families, '#E8826A', 'dark', custom)?.accent, families[0].accents[1])
+})
+
+const THEME_STEP: LiveText = { t: 'step.theme.body', tLive: 'step.theme.bodyLive', live: 'selectTheme' }
+const OPACITY_STEP: LiveText = { t: 'step.opacity.body', tLive: 'step.opacity.bodyLive', live: 'opacity' }
+const CHAT_HINT: LiveText = { t: 'hint.chat', tLive: 'hint.chatGlass', live: 'glass' }
+
+test('official Orca, where has() is false for every method: the card keeps its Settings steps and the Themes tab adds nothing', () => {
+  assert.deepEqual(OFFICIAL, { selectTheme: false, accent: false, opacity: false, glass: false })
+  assert.equal(liveTextKey(OFFICIAL, THEME_STEP), 'step.theme.body')
+  assert.equal(liveTextKey(OFFICIAL, OPACITY_STEP), 'step.opacity.body')
+  assert.equal(liveTextKey(OFFICIAL, CHAT_HINT), 'hint.chat')
+  assert.equal(themesNote(OFFICIAL), null)
+})
+
+test('an Orca with every method gets the live steps and no extra line', () => {
+  const all = { selectTheme: true, accent: true, opacity: true, glass: true }
+  assert.equal(liveTextKey(all, THEME_STEP), 'step.theme.bodyLive')
+  assert.equal(liveTextKey(all, OPACITY_STEP), 'step.opacity.bodyLive')
+  assert.equal(liveTextKey(all, CHAT_HINT), 'hint.chatGlass')
+  assert.equal(themesNote(all), null)
+})
+
+test('only a missing custom accent on an Orca that offers the other controls earns one line', () => {
+  assert.equal(themesNote({ selectTheme: true, accent: false, opacity: true }), 'look.noCustomAccent')
+  assert.equal(themesNote({ selectTheme: false, accent: false, opacity: true }), 'look.noCustomAccent')
+  assert.equal(themesNote({ selectTheme: false, accent: true, opacity: false }), null)
+  assert.equal(liveTextKey({ selectTheme: true, accent: false, opacity: false, glass: false }, OPACITY_STEP), 'step.opacity.body')
 })

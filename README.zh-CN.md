@@ -38,7 +38,8 @@ Orca 会请你批准一次下面列的权限。然后：
 |---|---|
 | 后台进程（`trusted-worker`，`main: src/worker.ts`） | 更新状态栏、给正在跑的任务计时；导出桌宠时把宠物包复制到 `~/Downloads/流光桌宠/<名字>`（英文界面下是 `~/Downloads/Liuguang Pets/<name>`）。不联网，不读工作区文件。 |
 | `agent:read` | 接收 `agent.status.changed` 事件，启动时用 `agents.list` 读一次已经在跑的智能体，用来知道任务在干活、等你批准还是已完成。 |
-| `storage:own` | 记住你选的桌宠，以及面板告诉后台进程的界面语言。 |
+| `storage:own` | 记住你选的桌宠、面板告诉后台进程的界面语言，以及你在面板里设的强调色和不透明度。 |
+| `appearance:write` | 只在你在面板里点按时、且只在提供对应宿主方法的 Orca 构建上（见[提供外观方法的 Orca 构建](#提供外观方法的-orca-构建)）：切换到流光的主题、在当前壁纸上换自选强调色、调整背景不透明度。官方 Orca 目前没有这些方法，面板会改为告诉你去设置的哪里改，这项权限不会被用到。 |
 
 Orca 的清单里权限条目没有地方写用途，所以用途写在这里和面板的「说明」页里。
 
@@ -49,6 +50,20 @@ Orca 的清单里权限条目没有地方写用途，所以用途写在这里和
 Orca 只在面板打开时把界面语言告诉面板，之后改语言不会通知插件；后台进程完全读不到语言，所以由面板转告，后台进程用 `storage:own` 记下来。改了 Orca 的语言后，关掉再打开流光面板，面板和状态栏会一起换过来。
 
 插件名、简介和 30 个主题名写在 Orca 的插件清单里，清单不支持多语言，所以一直是中文；英文界面里主题会写成「极光夜航 (Aurora Voyage)」这样，方便在主题列表里找到。
+
+## 提供外观方法的 Orca 构建
+
+官方 Orca 目前没有下面这些宿主方法。在提供它们的 Orca 构建上（宿主 API 1.12，Orca 1.4.312 及以上），面板每找到一个方法就多一个控件：
+
+| 宿主方法 | 面板里的控件 |
+|---|---|
+| `appearance.selectTheme` | 点主题列表里的强调色，直接切换到那套主题。 |
+| `appearance.applyKeepingBackground` | 换任意强调色，保留当前壁纸。 |
+| `appearance.setBackgroundOpacity` | 用滑块调背景不透明度。 |
+
+后台进程用 `orca.host.has` 逐个检测这些方法，所以控件只在对应方法存在时出现。
+
+有的 Orca 构建还接受两个官方 Orca 会拒绝的主题字段：`glass`（聊天区、你的消息气泡、输入框和两侧边栏半透明并模糊壁纸）和 `composer`（平滑光标和强调色的聚焦描边）。提交的主题不带这两个字段，所以插件能通过官方校验、在官方目录上架。`node scripts/build-custom.mjs` 会把带这两个字段的版本写到 `out/orca-custom`（不提交），每套主题的毛玻璃和输入框样式取自 `custom/look.json`；在接受 `glass` 和 `composer` 的构建上安装这个文件夹。每套主题的毛玻璃不透明度取能让正文保持 7:1、次要文字保持 4.5:1 的最低值，对照的是最亮一帧壁纸模糊后最亮的一点（浅色主题取最暗一帧的最暗一点）。
 
 ## 壁纸能看到多少
 
@@ -67,9 +82,10 @@ orca plugin types .     # 生成类型检查用的 .orca/types
 npx tsc -p .            # 类型检查
 orca plugin test .      # 状态逻辑、后台进程、文字表、主题和媒体限制、宠物包
 orca plugin validate .
+node scripts/build-custom.mjs && orca plugin validate out/orca-custom   # 带 glass 和 composer 的版本
 ```
 
-插件一共 113 个文件、44.5 MiB，在 Orca 的 2,000 个文件和 50 MiB 上限以内。
+插件一共 120 个文件、44.6 MiB，在 Orca 的 2,000 个文件和 50 MiB 上限以内。
 
 ## 许可
 

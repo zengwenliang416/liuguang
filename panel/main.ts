@@ -1,8 +1,10 @@
-// Liuguang panel: four tabs, grouped theme list, theme detection, wallpaper preview, pet preview and export.
+// Liuguang panel: four tabs, grouped theme list, theme detection, wallpaper preview, pet preview and export,
+// and, where Orca offers the appearance methods, the theme, accent and opacity controls (./appearance).
 // Every string comes from the strings tables (src/strings) in the language Orca hands the frame.
 import {
-  detectTheme,
+  detectActive,
   groupFamilies,
+  OFFICIAL,
   spriteFrames,
   type Family,
   type PetManifest
@@ -10,6 +12,7 @@ import {
 
 import type { StatusSnapshot as Snapshot } from '../src/protocol'
 import { accentKey, familyKey, petKey, pickLang, themeTitle, translator, zh, type StringKey } from '../src/i18n'
+import { applyFeatures, familyTitle, mountControls, type AppearanceState } from './appearance'
 
 const lang = pickLang(orca.locale || navigator.language)
 const t = translator(lang)
@@ -67,6 +70,9 @@ for (const tab of tabs) {
 // ---- themes and wallpapers ------------------------------------------------------------------
 
 let families: Family[] = []
+/** Official Orca until the worker reports what this host offers. */
+const appearance: AppearanceState = { features: OFFICIAL, custom: {}, opacity: null }
+const controls = mountControls(appearance, t, () => base(), () => renderFamilies())
 /** The family the wallpaper page shows; null follows the active theme. */
 let picked: Family | null = null
 
@@ -90,7 +96,7 @@ function familyName(family: Family): string {
   return t(familyKey(family.id, 'name'))
 }
 
-function familyCard(family: Family, active: ReturnType<typeof detectTheme>): HTMLLIElement {
+function familyCard(family: Family, active: ReturnType<typeof detectActive>): HTMLLIElement {
   const inUse = active?.family === family
   const li = document.createElement('li')
   li.className = 'family' + (inUse ? ' in-use' : '')
@@ -118,7 +124,20 @@ function familyCard(family: Family, active: ReturnType<typeof detectTheme>): HTM
   for (const accent of family.accents) {
     const item = document.createElement('li')
     item.className = active?.accent === accent ? 'on' : ''
-    item.title = t('accent.pick', { title: themeTitle(family.id, accent.themeId) })
+    const title = themeTitle(family.id, accent.themeId)
+    // With appearance.selectTheme the chip selects that variant; without it, it only names it.
+    const chip = appearance.features.selectTheme ? document.createElement('button') : item
+    if (chip !== item) {
+      const button = chip as HTMLButtonElement
+      button.type = 'button'
+      button.className = 'chip'
+      button.setAttribute('aria-pressed', String(active?.accent === accent))
+      button.title = t('accent.switchTo', { title })
+      button.addEventListener('click', () => void controls.switchTheme(family, accent))
+      item.append(button)
+    } else {
+      item.title = t('accent.pick', { title })
+    }
     const dot = document.createElement('span')
     dot.className = 'swatch'
     dot.style.background = accent.color
@@ -127,7 +146,7 @@ function familyCard(family: Family, active: ReturnType<typeof detectTheme>): HTM
       zh: zh(accentKey(accent.themeId)),
       en: t(accentKey(accent.themeId))
     })
-    item.append(dot, text)
+    chip.append(dot, text)
     accents.append(item)
   }
   body.append(head, blurb, accents)
@@ -137,10 +156,15 @@ function familyCard(family: Family, active: ReturnType<typeof detectTheme>): HTM
 
 function renderFamilies(): void {
   const primary = getComputedStyle(document.documentElement).getPropertyValue('--orca-primary')
-  const active = detectTheme(families, primary, base())
-  $('current-theme').textContent = active
-    ? t('look.current', { title: themeTitle(active.family.id, active.accent.themeId) })
-    : t('look.notOurs', { prefix: PREFIX })
+  const active = detectActive(families, primary, base(), appearance.custom[base()] ?? null)
+  $('current-theme').textContent = !active
+    ? t('look.notOurs', { prefix: PREFIX })
+    : active.accent
+      ? t(appearance.features.selectTheme ? 'look.currentLive' : 'look.current', {
+          title: themeTitle(active.family.id, active.accent.themeId)
+        })
+      : t('look.currentCustom', { title: familyTitle(active.family), color: active.color })
+  controls.renderStudio(active)
 
   const groups = groupFamilies(families)
   $('families').replaceChildren(
@@ -341,6 +365,14 @@ function applySnapshot(snapshot: Snapshot): void {
 async function start(): Promise<void> {
   // The worker cannot read Orca's language; the panel tells it, and it remembers (storage:own).
   await orca.plugin.request('locale.set', { lang })
+  // Host methods are worker-only, so the worker answers orca.host.has for the panel.
+  const state = await orca.plugin.request('appearance.state')
+  const sample = (await (await fetch('../themes/obsidian-a1.json')).json()) as { glass?: unknown }
+  appearance.features = { ...state.features, glass: state.features.accent && sample.glass !== undefined }
+  appearance.custom = state.accents
+  appearance.opacity = state.opacity
+  applyFeatures(appearance.features, t, STATIC_PARAMS)
+  controls.syncOpacity()
   const manifest = (await (await fetch('../orca-plugin.json')).json()) as { version: string }
   $('version').textContent = t('about.version', { version: manifest.version })
   const catalog = (await (await fetch('../themes/catalog.json')).json()) as { families: Family[] }

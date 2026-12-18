@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "liuguang",
   "name": "流光",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "十套带动态壁纸的主题（八深两浅，每套三种强调色）、侧栏设置面板、状态栏任务状态和三只像素桌宠。",
   "author": {
     "name": "Zengwenliang0416"
@@ -38,7 +38,7 @@
     },
     {
       "path": "images/screenshot-4-aurora-about.jpg",
-      "alt": "极光夜航主题下的聊天窗口，右侧说明页列出需要的权限",
+      "alt": "极光夜航主题下的终端，右侧说明页列出需要的权限",
       "caption": "极光夜航 · 说明页"
     },
     {
@@ -58,6 +58,9 @@
     },
     {
       "kind": "storage:own"
+    },
+    {
+      "kind": "appearance:write"
     }
   ],
   "contributes": {

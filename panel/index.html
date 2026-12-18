@@ -28,15 +28,15 @@
             <span class="step-n">1</span>
             <div>
               <strong data-t="step.theme.title"></strong>
-              <p data-t="step.theme.body"></p>
+              <p data-t="step.theme.body" data-t-live="step.theme.bodyLive" data-live="selectTheme"></p>
             </div>
           </li>
           <li>
             <span class="step-n">2</span>
             <div>
               <strong data-t="step.opacity.title"></strong>
-              <p data-t="step.opacity.body"></p>
-              <p class="hint" data-t="hint.chat"></p>
+              <p data-t="step.opacity.body" data-t-live="step.opacity.bodyLive" data-live="opacity"></p>
+              <p class="hint" data-t="hint.chat" data-t-live="hint.chatGlass" data-live="glass"></p>
             </div>
           </li>
           <li>
@@ -50,6 +50,45 @@
 
         <h2 data-t="look.heading"></h2>
         <p class="hint" id="current-theme" data-t="look.detecting"></p>
+        <p class="hint note" id="theme-note" role="status"></p>
+
+        <section class="card studio" id="studio" aria-labelledby="studio-heading" data-show-on="accent" hidden>
+          <div class="card-head">
+            <h3 id="studio-heading" data-t="studio.heading"></h3>
+            <span class="hint" id="studio-family"></span>
+          </div>
+          <div class="swatches" id="studio-swatches" role="group" data-t-aria="studio.presets"></div>
+          <div class="pick">
+            <label class="well">
+              <input type="color" id="studio-color" value="#c59bff" data-t-aria="studio.custom" />
+            </label>
+            <label class="hex">
+              <span data-t="studio.hexLabel"></span>
+              <input type="text" id="studio-hex" spellcheck="false" autocomplete="off" maxlength="7" />
+            </label>
+            <button class="button primary" id="studio-apply" type="button" data-t="studio.apply"></button>
+          </div>
+          <p class="hint" id="studio-need" data-t="studio.needOurs" hidden></p>
+          <p class="hint" id="studio-status" role="status"></p>
+          <p class="hint" data-t="studio.hint"></p>
+        </section>
+
+        <section class="card dial" id="dial" aria-labelledby="dial-heading" data-show-on="opacity" hidden>
+          <div class="card-head">
+            <h3 id="dial-heading" data-t="dial.heading"></h3>
+            <output class="dial-value" id="dial-value" for="dial-range"></output>
+          </div>
+          <div class="dial-track">
+            <input type="range" id="dial-range" min="0" max="1" step="0.05" value="0.6" data-t-aria="dial.label" />
+            <span class="dial-mark" aria-hidden="true"></span>
+          </div>
+          <div class="row">
+            <button class="button" id="dial-suggest" type="button"></button>
+            <span class="hint" id="dial-status" role="status"></span>
+          </div>
+          <p class="hint" data-t="dial.hint"></p>
+        </section>
+
         <div id="families"></div>
       </section>
 
@@ -68,8 +107,8 @@
         </div>
 
         <h2 data-t="wall.cantSee.heading"></h2>
-        <p data-t="wall.cantSee.body"></p>
-        <p class="hint" data-t="hint.chat"></p>
+        <p data-t="wall.cantSee.body" data-t-live="wall.cantSee.bodyLive" data-live="opacity"></p>
+        <p class="hint" data-t="hint.chat" data-t-live="hint.chatGlass" data-live="glass"></p>
 
         <h2 data-t="wall.when.heading"></h2>
         <ul class="facts">
@@ -125,14 +164,14 @@
         <ol class="steps compact">
           <li>
             <span class="step-n">1</span>
-            <p data-t="step.theme.body"></p>
+            <p data-t="step.theme.body" data-t-live="step.theme.bodyLive" data-live="selectTheme"></p>
           </li>
           <li>
             <span class="step-n">2</span>
-            <p data-t="step.opacity.body"></p>
+            <p data-t="step.opacity.body" data-t-live="step.opacity.bodyLive" data-live="opacity"></p>
           </li>
         </ol>
-        <p class="hint" data-t="hint.chat"></p>
+        <p class="hint" data-t="hint.chat" data-t-live="hint.chatGlass" data-live="glass"></p>
 
         <h2 data-t="about.what.heading"></h2>
         <ul class="facts">
@@ -148,17 +187,21 @@
           <dd data-t="about.perm.agent.body"></dd>
           <dt data-t="about.perm.storage.title"></dt>
           <dd data-t="about.perm.storage.body"></dd>
+          <dt data-t="about.perm.appearance.title"></dt>
+          <dd data-t="about.perm.appearance.body"></dd>
           <dt data-t="about.perm.worker.title"></dt>
           <dd data-t="about.perm.worker.body"></dd>
         </dl>
 
         <h2 data-t="about.cannot.heading"></h2>
         <ul class="facts muted">
-          <li data-t="about.cannot.1"></li>
-          <li data-t="about.cannot.2"></li>
-          <li data-t="about.cannot.3"></li>
+          <li data-t="about.cannot.1" data-show-off="selectTheme"></li>
+          <li data-t="about.cannot.2" data-show-off="opacity"></li>
+          <li data-t="about.cannot.3" data-show-off="glass"></li>
           <li data-t="about.cannot.4"></li>
-          <li data-t="about.cannot.5"></li>
+          <li data-t="about.cannot.5" data-show-off="glass"></li>
+          <li data-t="about.cannot.glass" data-show-on="glass" hidden></li>
+          <li data-t="about.cannot.terminal" data-show-on="selectTheme" hidden></li>
           <li data-t="about.cannot.6"></li>
           <li data-t="about.cannot.7"></li>
           <li data-t="about.cannot.8"></li>

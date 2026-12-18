@@ -532,3 +532,174 @@ p {
 .footnote {
   margin-top: 18px;
 }
+
+/* Appearance controls: accent card, opacity dial, theme chips. */
+.note:empty {
+  display: none;
+}
+.note {
+  margin-top: 4px;
+}
+.card {
+  margin: 12px 0 0;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.card[hidden] {
+  display: none;
+}
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.swatches {
+  display: flex;
+  gap: 10px;
+}
+.swatch-button {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 18%, transparent);
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.swatch-button:hover {
+  transform: scale(1.08);
+}
+.swatch-button[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 3.5px var(--fg);
+}
+.pick {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.well {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(#ff6b8b, #ffd36b, #7be495, #6bd3ff, #b48cff, #ff6b8b);
+  cursor: pointer;
+}
+.well input {
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.well input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.well input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+.well:has(input:disabled) {
+  opacity: 0.45;
+  cursor: default;
+}
+.hex {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 8px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+}
+.hex:focus-within {
+  border-color: var(--ring);
+}
+.hex input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--fg);
+  font: 12.5px/1 var(--orca-font-mono, ui-monospace, 'SF Mono', monospace);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.dial-value {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.dial-value.unset {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.dial-track {
+  position: relative;
+  padding: 6px 0;
+}
+.dial-track input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.dial-mark {
+  position: absolute;
+  left: calc(60% - 1px);
+  top: 100%;
+  width: 2px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--muted);
+  pointer-events: none;
+}
+.dial .row {
+  margin-top: 2px;
+}
+.accents .chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: -3px -6px;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.accents .chip:hover {
+  background: var(--tint);
+  color: var(--fg);
+}
